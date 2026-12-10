@@ -4,12 +4,14 @@
 
 ### English
 
+- Approve a saved MCP action once, for the current session, or always for one agent app and host. Manage shared actions and revoke remembered approvals in Settings → Agents → Actions.
 - In Settings → General → Startup, choose to open a local terminal when PoliSSH starts. The host library remains the default; additional windows do not start extra terminals.
 - Enter the server address first when adding a host. Leave the name blank to use the address as its name.
 - Quick connect (⌘K) shows whether Return will connect to a host or switch to an existing session. The wide host list aligns tags in a column and shows jump-host names beside addresses. Sidebar selection now matches the active page for assistive technology.
 
 ### Polski
 
+- Zatwierdzaj zapisaną akcję MCP raz, do końca sesji albo na stałe dla jednej aplikacji i hosta. W Ustawienia → Agenci → Akcje wybierzesz udostępnione polecenia i cofniesz zgody.
 - W Ustawienia → Ogólne → Uruchamianie możesz włączyć otwieranie lokalnego terminala przy starcie PoliSSH. Domyślnie nadal otwiera się biblioteka hostów. Kolejne okna nie uruchamiają dodatkowych terminali.
 - Dodając host, zacznij od adresu serwera. Pozostaw nazwę pustą, aby użyć adresu jako nazwy.
 - Szybkie połączenie (⌘K) pokazuje, czy Enter połączy z hostem, czy przełączy do otwartej sesji. Na szerokiej liście tagi mają osobną kolumnę, a nazwę hosta pośredniczącego widać obok adresu. Czytnik ekranu rozpoznaje aktywną pozycję panelu bocznego.

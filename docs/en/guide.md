@@ -208,7 +208,7 @@ Recording stops before administrator-password exchange. Use `exit` to leave the 
 
 Open **Settings → Agents** and enable **Share PoliSSH through MCP**. Select the hosts to share and add a named connection. For Codex, select **Copy setup command** and run it in Terminal. For other clients, use **Copy configuration**. The copied settings point to a private credentials file on this Mac.
 
-The connection supports MCP `2026-07-28` and earlier versions. File writes and remote commands require your approval in PoliSSH. Revoke a connection from **Settings → Agents** when you want to remove its access.
+The connection supports MCP `2026-07-28` and earlier versions. In **Settings → Agents → Actions**, share a saved snippet (for example, `uptime`). When the agent first requests it, review the exact command and choose **Once**, **This session** or **Always**. Remembered approval applies only to that app, host and unchanged action. Revoke it under **Actions**. Editing the command removes sharing and its approvals. Custom commands, file writes and transfers still require individual approval. Revoke a connection from **Settings → Agents** when you want to remove its access.
 
 ## Settings and data
 

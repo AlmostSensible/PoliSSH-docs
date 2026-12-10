@@ -210,7 +210,7 @@ Nagrywanie zatrzymuje się przed wymianą hasła administratora. `exit` opuszcza
 
 Otwórz **Ustawienia → Agenci** i włącz **Udostępnij PoliSSH przez MCP**. Wybierz hosty, które chcesz udostępnić, i dodaj nazwane połączenie. W przypadku Codexa wybierz **Kopiuj polecenie połączenia** i uruchom je w terminalu. W przypadku innych klientów użyj **Kopiuj konfigurację**. Skopiowane ustawienia wskazują prywatny plik poświadczeń na tym Macu.
 
-Połączenie obsługuje MCP `2026-07-28` i wcześniejsze wersje. Zapis plików i zdalne polecenia wymagają Twojej zgody w PoliSSH. Aby odebrać dostęp, unieważnij połączenie w **Ustawieniach → Agenci**.
+Połączenie obsługuje MCP `2026-07-28` i wcześniejsze wersje. W **Ustawienia → Agenci → Akcje** udostępnij zapisany snippet (np. `uptime`). Przy pierwszym żądaniu sprawdź polecenie i wybierz **Raz**, **Do końca sesji** albo **Zawsze**. Zgoda dotyczy tylko tej aplikacji, tego hosta i niezmienionej akcji. Możesz ją cofnąć w sekcji **Akcje**. Edycja polecenia usuwa udostępnienie i zapamiętane zgody. Własne polecenia agenta, zapis plików i transfery nadal wymagają osobnego potwierdzenia. Aby odebrać dostęp, unieważnij połączenie w **Ustawieniach → Agenci**.
 
 ## Ustawienia i dane
 
