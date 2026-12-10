@@ -16,9 +16,7 @@ Press **⌘K** and search snippet names or command text. Select a snippet to rev
 
 ### Agents
 
-**Settings → Agents → Access** shows four setup steps: enable MCP, share servers, add an agent app, and receive its first request. The client list distinguishes copied configuration from an actual authenticated request; timestamps describe requests received during this app run, not a persistent transport connection. Preview or copy the agent instructions in settings. No external client configuration or hooks are modified automatically.
-
-Existing MCP permissions apply: agents have their own sessions, changes require approval, and private terminal buffers and panels remain unavailable. The guide covers pagination, exit codes and inspecting remote state before retrying an unknown outcome.
+In **Settings → Agents**, enable MCP under **Access**, select **Servers**, then add a connection under **Agent apps**. A request timestamp means the app authenticated during this run; copying its configuration does not establish a connection. Under **Actions**, share saved snippets and revoke approvals. In Agent sessions, approve a saved action once, for this session or always for this app and host. Custom commands, writes and transfers still require individual approval. Private terminal buffers are not exposed.
 
 ### Tailscale devices
 
@@ -44,7 +42,7 @@ W **Ustawienia → Terminal → Historia i powiadomienia** można włączyć pow
 
 W **⌘K** wyszukaj nazwę snippetu lub fragment komendy. Po wyborze zobaczysz podgląd. **Wstaw do aktywnego terminala** lub Return wstawia aktualną komendę bez wykonania. **Uruchom na hostach…** otwiera dotychczasowy wybór i podgląd dla maksymalnie dziesięciu hostów. Wstawianie wymaga połączonego terminala gotowego na dane.
 
-**Ustawienia → Agenci → Dostęp** pokazują etapy konfiguracji i rzeczywiste odebranie pierwszego żądania. Skopiowanie konfiguracji nie potwierdza połączenia. Daty dotyczą żądań odebranych podczas działania aplikacji, a nie stałego połączenia klienta. Instrukcję dla agenta można przeczytać i skopiować w ustawieniach. Konfiguracja i hooki innych aplikacji nie są zmieniane. Dotychczasowe zasady zatwierdzania i prywatności pozostają w mocy.
+W **Ustawienia → Agenci** włącz MCP w sekcji **Dostęp**, wybierz **Serwery** i dodaj połączenie w **Aplikacje agentów**. Czas żądania oznacza, że aplikacja połączyła się w trakcie bieżącego uruchomienia; skopiowanie konfiguracji nie nawiązuje połączenia. W sekcji **Akcje** udostępnisz snippety i cofniesz zgody. W podglądzie sesji zatwierdzisz akcję raz, do końca sesji lub na stałe dla tej aplikacji i hosta. Własne polecenia agenta, zapisy i transfery wymagają osobnych zgód. Prywatne terminale nie są udostępniane.
 
 ### Tailscale
 
