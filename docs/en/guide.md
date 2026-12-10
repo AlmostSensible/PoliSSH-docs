@@ -11,7 +11,7 @@ Versions 0.16.1 and earlier do not include an updater. Install the first version
 ## First connection
 
 1. Open PoliSSH and select **New host**.
-2. Give the host a recognizable name. Enter its address, SSH port (normally `22`) and username.
+2. Enter the server address and check the SSH port (default `22`) and username. Leave the name blank to save the host under its address.
 3. Choose an authentication profile, or create one under **Authentication**.
 4. Optionally choose **Test connection** to verify SSH authentication and SFTP before saving. Save and open **Terminal** or **Files**; Files does not start a shell.
 5. For a new server, compare its SSH fingerprint with a trusted value from the server administrator before accepting it.
@@ -27,9 +27,11 @@ ssh user@example.com -p 2222
 
 You can also enter `user@example.com` or search for a saved host or open session. A saved host uses its configured profile. **Connect without saving** uses ssh-agent; it does not create a saved host.
 
+In the `⌘K` palette, the Return hint tells you whether you will connect to a host or switch to an open session.
+
 ## Hosts and authentication
 
-Click a group header to expand or collapse it, including nested groups. Switch the library between list and tiles. The **Root** badge indicates configured root access, and the ellipsis opens host actions. Opening a host that already has a session selects that session.
+Click a group header to expand or collapse it, including nested groups. Switch the library between list and tiles. The **Root** badge indicates configured root access, and the ellipsis opens host actions. Opening a host that already has a session selects that session. In a wide list, tags appear in a separate column; in a narrow list, they sit below the address. If the connection uses a jump host, its name appears alongside the address.
 
 Add tags under **Organization** in the host form and use **Tags** in the toolbar to filter hosts. Colored pills identify tags across hosts. If a row shows **+N**, select the host to see all its tags in **Details**.
 
@@ -61,6 +63,8 @@ In the host library's **…** menu, choose **Import SSH config…**. Select a UT
 The importer reads explicit `Host` entries with `HostName`, `User` and `Port`. Patterns, inherited settings, keys and other directives are not applied. Imported hosts use ssh-agent; check each connection and assign an authentication profile before connecting if needed.
 
 ## Terminal workspace
+
+By default, PoliSSH opens the host library. Enable **Settings → General → Startup → Open a local terminal at launch** to start in a terminal on this Mac instead. Additional windows do not open a terminal automatically.
 
 Open multiple connection tabs, or press `⌘T` for a local shell. The split control creates panes side by side or above and below. Click a pane to make it the target for terminal actions and snippets.
 

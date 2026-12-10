@@ -11,7 +11,7 @@ Wersje 0.16.1 i starsze nie zawierają aktualizatora. Pierwszą wersję z aktual
 ## Pierwsze połączenie
 
 1. Otwórz aplikację i wybierz **Nowy host**.
-2. Nadaj rozpoznawalną nazwę. Wpisz adres serwera, port SSH (zwykle `22`) i nazwę użytkownika.
+2. Wpisz adres serwera i sprawdź port SSH (domyślnie `22`) oraz użytkownika. Jeśli pozostawisz nazwę pustą, PoliSSH zapisze host pod jego adresem.
 3. Wybierz profil uwierzytelniania albo dodaj go w sekcji **Uwierzytelnianie**.
 4. Opcjonalnie wybierz **Sprawdź połączenie**, aby sprawdzić logowanie SSH i SFTP przed zapisem. Zapisz i otwórz **Terminal** lub **Pliki**; Pliki nie uruchamiają powłoki.
 5. Przy pierwszym połączeniu porównaj odcisk klucza SSH ze znaną, zaufaną wartością otrzymaną od administratora serwera.
@@ -27,9 +27,11 @@ ssh user@example.com -p 2222
 
 Możesz też podać `user@example.com` lub wyszukać zapisany host albo sesję. Zapisany host korzysta ze swojego profilu. **Połącz bez zapisywania** korzysta z ssh-agent i nie dodaje hosta do biblioteki. `example.com` jest przykładowym adresem — zastąp go własnym serwerem.
 
+W palecie `⌘K` podpowiedź przy Enter wskazuje, czy połączysz się z hostem, czy przejdziesz do otwartej sesji.
+
 ## Hosty i uwierzytelnianie
 
-Kliknij nagłówek grupy, aby ją rozwinąć lub zwinąć. Dotyczy to także grup zagnieżdżonych. Biblioteka ma widok listy oraz kafelków. Znacznik **Root** oznacza skonfigurowany dostęp root, a wielokropek otwiera akcje hosta. Otwarcie hosta z działającą sesją przechodzi do tej sesji.
+Kliknij nagłówek grupy, aby ją rozwinąć lub zwinąć. Dotyczy to także grup zagnieżdżonych. Biblioteka ma widok listy oraz kafelków. Znacznik **Root** oznacza skonfigurowany dostęp root, a wielokropek otwiera akcje hosta. Otwarcie hosta z działającą sesją przechodzi do tej sesji. Na szerokiej liście tagi mają osobną kolumnę, a na wąskiej są pod adresem. Jeśli połączenie korzysta z hosta pośredniczącego, jego nazwa jest widoczna przy adresie.
 
 Dodawaj tagi w sekcji **Organizacja** w formularzu hosta. Filtr **Tagi** jest na pasku narzędzi biblioteki. Kolorowe kapsułki ułatwiają rozpoznanie tagów. Jeśli przy hoście widać **+N**, zaznacz go, aby zobaczyć wszystkie tagi w **Szczegółach**.
 
@@ -61,6 +63,8 @@ W menu **…** biblioteki hostów wybierz **Importuj konfigurację SSH…**. Wsk
 Importer odczytuje konkretne wpisy `Host` z `HostName`, `User` i `Port`. Nie stosuje wzorców, dziedziczonych ustawień, kluczy ani pozostałych dyrektyw. Importowane hosty używają ssh-agent; przed połączeniem sprawdź ich ustawienia i w razie potrzeby przypisz profil uwierzytelniania.
 
 ## Terminal
+
+Domyślnie PoliSSH otwiera bibliotekę hostów. Włącz **Ustawienia → Ogólne → Uruchamianie → Otwieraj lokalny terminal przy uruchomieniu**, aby przy następnym starcie otworzyć terminal na tym Macu zamiast biblioteki. Kolejne okna nie otwierają terminala automatycznie.
 
 Otwieraj wiele kart połączeń. `⌘T` tworzy lokalny terminal. Przycisk podziału pozwala umieścić panele obok siebie albo nad sobą. Kliknij panel, aby kierować do niego akcje terminala i wstawiane polecenia.
 

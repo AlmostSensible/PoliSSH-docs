@@ -1,5 +1,19 @@
 # Release notes / Historia zmian
 
+## 0.32.0 — 10 December / grudnia 2026
+
+### English
+
+- In Settings → General → Startup, choose to open a local terminal when PoliSSH starts. The host library remains the default; additional windows do not start extra terminals.
+- Enter the server address first when adding a host. Leave the name blank to use the address as its name.
+- Quick connect (⌘K) shows whether Return will connect to a host or switch to an existing session. The wide host list aligns tags in a column and shows jump-host names beside addresses. Sidebar selection now matches the active page for assistive technology.
+
+### Polski
+
+- W Ustawienia → Ogólne → Uruchamianie możesz włączyć otwieranie lokalnego terminala przy starcie PoliSSH. Domyślnie nadal otwiera się biblioteka hostów. Kolejne okna nie uruchamiają dodatkowych terminali.
+- Dodając host, zacznij od adresu serwera. Pozostaw nazwę pustą, aby użyć adresu jako nazwy.
+- Szybkie połączenie (⌘K) pokazuje, czy Enter połączy z hostem, czy przełączy do otwartej sesji. Na szerokiej liście tagi mają osobną kolumnę, a nazwę hosta pośredniczącego widać obok adresu. Czytnik ekranu rozpoznaje aktywną pozycję panelu bocznego.
+
 ## 0.31.1 — 24 November / listopada 2026
 
 ### English

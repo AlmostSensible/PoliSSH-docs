@@ -1,14 +1,28 @@
 # Availability / Dostępność
 
-## Public beta 0.31.1
+## Public beta 0.32.0
 
-For Apple Silicon Macs (M1 or later), macOS 14+. Intel is not supported by the current ZIP. No App Store or TestFlight is required. [Download](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.1/PoliSSH-0.31.1-arm64.zip), extract and copy the app to Applications. Updates are available from the PoliSSH menu. Version 0.16.1 and earlier require this one-time manual installation.
+For Apple Silicon Macs (M1 or later), macOS 14+. Intel is not supported by the current ZIP. No App Store or TestFlight is required. [Download](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.32.0/PoliSSH-0.32.0-arm64.zip), extract and copy the app to Applications. Updates are available from the PoliSSH menu. Version 0.16.1 and earlier require this one-time manual installation.
 
-Dla Maców z Apple Silicon (M1 lub nowszym), macOS 14+. Obecna paczka nie obsługuje procesorów Intel. Nie wymaga App Store ani TestFlight. [Pobierz](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.1/PoliSSH-0.31.1-arm64.zip), rozpakuj i przenieś aplikację do Aplikacji. Aktualizacje są w menu PoliSSH. Wersje 0.16.1 i starsze wymagają jednorazowej instalacji ręcznej.
+Dla Maców z Apple Silicon (M1 lub nowszym), macOS 14+. Obecna paczka nie obsługuje procesorów Intel. Nie wymaga App Store ani TestFlight. [Pobierz](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.32.0/PoliSSH-0.32.0-arm64.zip), rozpakuj i przenieś aplikację do Aplikacji. Aktualizacje są w menu PoliSSH. Wersje 0.16.1 i starsze wymagają jednorazowej instalacji ręcznej.
 
 The app source is private; this repository contains public documentation and release downloads. The download is signed and notarized. Notarization does not mean that every feature has been tested on every supported Mac.
 
 Kod aplikacji pozostaje prywatny; to repozytorium zawiera publiczną dokumentację i paczki. Aplikacja jest podpisana i notaryzowana. Notaryzacja nie oznacza przetestowania każdej funkcji na każdym wspieranym Macu.
+
+## New in 0.32.0 / Nowości w 0.32.0
+
+### English
+
+- In Settings → General → Startup, choose to open a local terminal when PoliSSH starts. The host library remains the default; additional windows do not start extra terminals.
+- Enter the server address first when adding a host. Leave the name blank to use the address as its name.
+- Quick connect (⌘K) shows whether Return will connect to a host or switch to an existing session. The wide host list aligns tags in a column and shows jump-host names beside addresses. Sidebar selection now matches the active page for assistive technology.
+
+### Polski
+
+- W Ustawienia → Ogólne → Uruchamianie możesz włączyć otwieranie lokalnego terminala przy starcie PoliSSH. Domyślnie nadal otwiera się biblioteka hostów. Kolejne okna nie uruchamiają dodatkowych terminali.
+- Dodając host, zacznij od adresu serwera. Pozostaw nazwę pustą, aby użyć adresu jako nazwy.
+- Szybkie połączenie (⌘K) pokazuje, czy Enter połączy z hostem, czy przełączy do otwartej sesji. Na szerokiej liście tagi mają osobną kolumnę, a nazwę hosta pośredniczącego widać obok adresu. Czytnik ekranu rozpoznaje aktywną pozycję panelu bocznego.
 
 ## New in 0.31.1 / Nowości w 0.31.1
 
