@@ -4,6 +4,7 @@
 
 ### English
 
+- Keep Both no longer depends on metadata for temporary files from concurrent downloads.
 - Approve a saved MCP action once, for the current session, or always for one agent app and host. Manage shared actions and revoke remembered approvals in Settings → Agents → Actions.
 - In Settings → General → Startup, choose to open a local terminal when PoliSSH starts. The host library remains the default; additional windows do not start extra terminals.
 - Enter the server address first when adding a host. Leave the name blank to use the address as its name.
@@ -11,6 +12,7 @@
 
 ### Polski
 
+- Opcja „Zachowaj oba” przy pobieraniu nie zależy już od plików tymczasowych równoległych transferów.
 - Zatwierdzaj zapisaną akcję MCP raz, do końca sesji albo na stałe dla jednej aplikacji i hosta. W Ustawienia → Agenci → Akcje wybierzesz udostępnione polecenia i cofniesz zgody.
 - W Ustawienia → Ogólne → Uruchamianie możesz włączyć otwieranie lokalnego terminala przy starcie PoliSSH. Domyślnie nadal otwiera się biblioteka hostów. Kolejne okna nie uruchamiają dodatkowych terminali.
 - Dodając host, zacznij od adresu serwera. Pozostaw nazwę pustą, aby użyć adresu jako nazwy.
