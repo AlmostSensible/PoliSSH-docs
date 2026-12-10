@@ -6,6 +6,31 @@
         <description>Signed and notarized PoliSSH updates for macOS.</description>
         <language>en</language>
         <item>
+            <title>0.32.0</title>
+            <pubDate>Thu, 10 Dec 2026 21:43:31 +0200</pubDate>
+            <sparkle:version>59</sparkle:version>
+            <sparkle:shortVersionString>0.32.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## English
+
+- Keep Both no longer depends on metadata for temporary files from concurrent downloads.
+- Approve a saved MCP action once, for the current session, or always for one agent app and host. Manage shared actions and revoke remembered approvals in Settings → Agents → Actions.
+- In Settings → General → Startup, choose to open a local terminal when PoliSSH starts. The host library remains the default; additional windows do not start extra terminals.
+- Enter the server address first when adding a host. Leave the name blank to use the address as its name.
+- Quick connect (⌘K) shows whether Return will connect to a host or switch to an existing session. The wide host list aligns tags in a column and shows jump-host names beside addresses. Sidebar selection now matches the active page for assistive technology.
+
+## Polski
+
+- Opcja „Zachowaj oba” przy pobieraniu nie zależy już od plików tymczasowych równoległych transferów.
+- Zatwierdzaj zapisaną akcję MCP raz, do końca sesji albo na stałe dla jednej aplikacji i hosta. W Ustawienia → Agenci → Akcje wybierzesz udostępnione polecenia i cofniesz zgody.
+- W Ustawienia → Ogólne → Uruchamianie możesz włączyć otwieranie lokalnego terminala przy starcie PoliSSH. Domyślnie nadal otwiera się biblioteka hostów. Kolejne okna nie uruchamiają dodatkowych terminali.
+- Dodając host, zacznij od adresu serwera. Pozostaw nazwę pustą, aby użyć adresu jako nazwy.
+- Szybkie połączenie (⌘K) pokazuje, czy Enter połączy z hostem, czy przełączy do otwartej sesji. Na szerokiej liście tagi mają osobną kolumnę, a nazwę hosta pośredniczącego widać obok adresu. Czytnik ekranu rozpoznaje aktywną pozycję panelu bocznego.
+]]></description>
+            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.32.0/PoliSSH-0.32.0-arm64.zip" length="13233665" type="application/octet-stream" sparkle:edSignature="vkoccSoN4e3oxlGfWY8437RI7SQDTmoywKbFrJ3Ybbx3WmUbd8och45D2zKCsFYdg+GVjtc37QeAeajGfmpNDA=="/>
+        </item>
+        <item>
             <title>0.31.1</title>
             <pubDate>Tue, 24 Nov 2026 18:45:33 +0200</pubDate>
             <sparkle:version>58</sparkle:version>
@@ -42,27 +67,6 @@
 - Usunięto wbudowane podpowiedzi w terminalu i ustawienia modeli. Dostępem klientów MCP zarządzisz w **Ustawieniach → Agenci**.
 ]]></description>
             <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.0/PoliSSH-0.31.0-arm64.zip" length="13190250" type="application/octet-stream" sparkle:edSignature="+1C5yVT4PH5N/92mRAsEOr8NjTUhyW8JDQ28OkR9qLQoFpBlPq1tZo0/JYH3DpyVmlyKljvOIrnecBls2ZAXAA=="/>
-        </item>
-        <item>
-            <title>0.30.0</title>
-            <pubDate>Sat, 21 Nov 2026 17:35:12 +0200</pubDate>
-            <sparkle:version>56</sparkle:version>
-            <sparkle:shortVersionString>0.30.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[### English
-
-- Add tags under **Organization** and use **Tags** in the library toolbar to filter hosts. Colored pills identify tags across hosts. When a row shows **+N**, select the host to see the remaining tags in Details.
-- Click anywhere on a group header to expand or collapse it, including nested groups. Switch between list and tiles, look for the **Root** badge on hosts with configured root access, and use the ellipsis for host actions.
-- Find connection, authentication, organization and advanced settings in collapsible sections. Related setup and file dialogs use the same form styling.
-
-### Polski
-
-- Dodawaj tagi w sekcji **Organizacja** i filtruj bibliotekę przez **Tagi** na pasku narzędzi. Kolorowe kapsułki ułatwiają rozpoznanie tych samych tagów na różnych hostach. Gdy wiersz pokazuje **+N**, zaznacz hosta, aby zobaczyć pozostałe tagi w szczegółach.
-- Kliknij w dowolne miejsce nagłówka, aby rozwinąć lub zwinąć grupę, także zagnieżdżoną. Przełączaj listę i kafelki, sprawdzaj skonfigurowany dostęp po znaczniku **Root** i otwieraj akcje hosta pod wielokropkiem.
-- Dane połączenia, uwierzytelnianie, organizacja i ustawienia zaawansowane mają zwijane sekcje. Powiązane formularze konfiguracji i operacji na plikach mają spójny wygląd.
-]]></description>
-            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.30.0/PoliSSH-0.30.0-arm64.zip" length="13284581" type="application/octet-stream" sparkle:edSignature="AG77wzqXNe/xPp+z2MB7AEDmiFu7JthiHiwhePtH6KzRCdKs3TgpUJC0FNkXkWuxmfDr1opd0wACRnYp5OtwDQ=="/>
         </item>
     </channel>
 </rss>
