@@ -12,8 +12,8 @@ Wersje 0.16.1 i starsze nie zawierają aktualizatora. Pierwszą wersję z aktual
 
 1. Otwórz aplikację i wybierz **Nowy host**.
 2. Wpisz adres serwera i sprawdź port SSH (domyślnie `22`) oraz użytkownika. Jeśli pozostawisz nazwę pustą, PoliSSH zapisze host pod jego adresem.
-3. Wybierz profil uwierzytelniania albo dodaj go w sekcji **Uwierzytelnianie**.
-4. Opcjonalnie wybierz **Sprawdź połączenie**, aby sprawdzić logowanie SSH i SFTP przed zapisem. Zapisz i otwórz **Terminal** lub **Pliki**; Pliki nie uruchamiają powłoki.
+3. Wybierz profil uwierzytelniania albo dodaj go w sekcji **Tożsamości**.
+4. Opcjonalnie wybierz **Sprawdź domyślne**, aby sprawdzić logowanie SSH i SFTP przed zapisem. Zapisz i otwórz **Terminal** lub **Pliki**; Pliki nie uruchamiają powłoki.
 5. Przy pierwszym połączeniu porównaj odcisk klucza SSH ze znaną, zaufaną wartością otrzymaną od administratora serwera.
 6. Odpowiedz na pytania o hasło, passphrase klucza lub uwierzytelnianie interaktywne.
 
@@ -31,11 +31,26 @@ W palecie `⌘K` podpowiedź przy Enter wskazuje, czy połączysz się z hostem,
 
 ## Hosty i uwierzytelnianie
 
-Kliknij nagłówek grupy, aby ją rozwinąć lub zwinąć. Dotyczy to także grup zagnieżdżonych. Biblioteka ma widok listy oraz kafelków. Znacznik **Root** oznacza skonfigurowany dostęp root, a wielokropek otwiera akcje hosta. Otwarcie hosta z działającą sesją przechodzi do tej sesji. Na szerokiej liście tagi mają osobną kolumnę, a na wąskiej są pod adresem. Jeśli połączenie korzysta z hosta pośredniczącego, jego nazwa jest widoczna przy adresie.
+Kliknij nagłówek grupy, aby ją rozwinąć lub zwinąć. Dotyczy to także grup zagnieżdżonych. Biblioteka ma widok listy oraz kafelków. Znacznik **Root** oznacza skonfigurowany dostęp root, a wielokropek otwiera akcje hosta. Otwarcie terminala przełącza na sesję tego samego połączenia, nie innego konta na tym hoście. Na szerokiej liście tagi mają osobną kolumnę, a na wąskiej są pod adresem. Jeśli połączenie korzysta z hosta pośredniczącego, jego nazwa jest widoczna przy adresie.
 
 Dodawaj tagi w sekcji **Organizacja** w formularzu hosta. Filtr **Tagi** jest na pasku narzędzi biblioteki. Kolorowe kapsułki ułatwiają rozpoznanie tagów. Jeśli przy hoście widać **+N**, zaznacz go, aby zobaczyć wszystkie tagi w **Szczegółach**.
 
-Profile w sekcji **Uwierzytelnianie** można przypisywać do wielu hostów:
+### Dwa konta, jeden klucz
+
+![Edycja hosta: operator i root używają tego samego agenta SSH. Gwiazdka oznacza konto domyślne.](../assets/connections-pl.png)
+
+1. Zapisz klucz raz w sekcji **Tożsamości**. Otwórz edycję hosta, np. `prod`. W sekcji **Połączenia** wpisz `deploy` i wybierz zapisaną tożsamość.
+2. Kliknij **Dodaj połączenie** i wpisz `ops`. Nowy wiersz korzysta z domyślnej tożsamości, bez kopiowania klucza. Możesz też użyć tego samego loginu z dwiema różnymi tożsamościami.
+3. Gwiazdką wybierz domyślne połączenie. **Sprawdź domyślne** testuje właśnie ten wiersz. Pod ikoną suwaków ustaw nazwę, kolor, polecenie startowe i dostęp administratora. Zmiana loginu czyści ustawienia polecenia i administratora. W menu **…** możesz usunąć połączenie inne niż domyślne.
+4. Zapisz hosta. Wybierz konto z menu połączeń przy hoście lub wyszukaj `ops@prod` przez `⌘K`. Z menu kontekstowego karty otworzysz obok drugie konto. Pliki i wznowienie sesji zachowują wybrane konto. Tunel może korzystać z połączenia domyślnego lub wskazanego na stałe.
+
+**Przed zmianą domyślnego konta:** udostępnianie przez MCP dotyczy całego hosta i korzysta z domyślnego połączenia. Sprawdź najpierw dostęp agentów.
+
+**Istniejące hosty i iCloud:** dotychczasowy login staje się domyślny bez ponownego importowania kluczy. Przed edycją zaktualizuj wszystkie Maki, bo starsza wersja może nadpisać dodatkowe wiersze. iCloud synchronizuje całą listę razem z hostem. Nie edytuj jednocześnie tego samego hosta na dwóch Macach. Jeśli brakuje przypisanej tożsamości, przywróć ją lub wybierz inną — aplikacja nie podstawi innego klucza.
+
+### Rodzaje tożsamości
+
+Profile w sekcji **Tożsamości** można przypisywać do wielu hostów:
 
 | Metoda | Co przygotować |
 | --- | --- |
@@ -44,7 +59,7 @@ Profile w sekcji **Uwierzytelnianie** można przypisywać do wielu hostów:
 | ssh-agent | Działający agent z wczytanym odpowiednim kluczem. |
 | Keyboard-interactive | Odpowiedzi na pytania serwera, w tym obsługiwane pytania 2FA. |
 
-W formularzu hosta wybierz **Zapisany klucz**, **Agent SSH** albo **Hasło / interaktywne**. **Sprawdź połączenie** weryfikuje uwierzytelnienie SSH i SFTP przed zapisem; niedostępność SFTP jest osobnym wynikiem od błędnego logowania.
+W formularzu hosta wybierz tożsamość dla każdego loginu. **Sprawdź domyślne** weryfikuje uwierzytelnienie SSH i SFTP przed zapisem; niedostępność SFTP jest osobnym wynikiem od błędnego logowania.
 
 Panel agenta pokazuje publiczne tożsamości, algorytmy i odciski SHA-256. **Użyj klucza** tworzy profil przypisany do jednej publicznej tożsamości. Jeżeli klucza brakuje albo serwer go odrzuci, połączenie zatrzymuje się zamiast próbować innego klucza lub hasła. Starsze profile bez przypisania zachowują próbowanie dostępnych kluczy. Przy wielu kluczach wybierz konkretny, aby uniknąć limitu prób na serwerze.
 
@@ -76,7 +91,7 @@ W menu **…** wybierz **Zapisuj sesję**, aby wskazać miejsce zapisu logu. To 
 
 Automatyczne wznawianie SSH jest domyślnie włączone. Po utracie transportu aplikacja pokazuje odliczanie z możliwością anulowania. Wykonuje do pięciu prób po 2, 4, 8, 16 i 30 sekundach. **Połącz ponownie** rozpoczyna próbę od razu.
 
-Wznowienie otwiera nową powłokę w tej samej karcie, zachowując widoczną historię. Nie powtarza poleceń startowych i nie wznawia automatycznie transferów, tuneli ani nagrywania. Początkowe błędy uwierzytelniania i tożsamości serwera nie są automatycznie ponawiane. Aby proces zdalny przetrwał utratę połączenia, potrzebuje odpowiedniego środowiska na serwerze, np. osobno skonfigurowanej sesji tmux.
+Wznowienie otwiera nową powłokę w tej samej karcie, zachowując widoczną historię. Automatyczne wznowienie nie powtarza poleceń startowych i nie wznawia automatycznie transferów, tuneli ani nagrywania. Początkowe błędy uwierzytelniania i tożsamości serwera nie są automatycznie ponawiane. Aby proces zdalny przetrwał utratę połączenia, potrzebuje odpowiedniego środowiska na serwerze, np. osobno skonfigurowanej sesji tmux.
 
 ## Nowe narzędzia terminala
 
@@ -182,7 +197,7 @@ W **Uruchom na hostach…** wybierz do dziesięciu serwerów i sprawdź poleceni
 
 Do poleceń wymagających wpisywania tekstu wybierz **Terminale interaktywne**. Ten tryb otwiera osobny terminal dla każdego hosta. Oba tryby korzystają ze zwykłego uwierzytelniania i weryfikacji odcisku serwera, pomijają polecenia startowe hosta i wymagają ręcznego zatwierdzenia każdego nowego uruchomienia.
 
-Host może mieć jawnie zatwierdzone polecenie startowe. Jego zmiana wymaga ponownego zatwierdzenia; automatyczne wznowienie połączenia go nie powtarza.
+Każde połączenie może mieć własne zatwierdzone polecenie startowe. Jego zmiana wymaga ponownego zatwierdzenia; automatyczne wznowienie połączenia go nie powtarza.
 
 ## Tunele i host pośredniczący
 
@@ -223,7 +238,7 @@ Połączenie obsługuje MCP `2026-07-28` i wcześniejsze wersje. W **Ustawienia 
 | iCloud | Eksperymentalna, opcjonalna synchronizacja w przygotowanej i podpisanej aplikacji. |
 | Skróty | Lista skrótów klawiaturowych. |
 
-Konfiguracja hostów znajduje się w SQLite w `~/Library/Application Support/PoliSSH`; sekrety przechowuje pęk kluczy macOS. Eksperymentalny, opcjonalny iCloud wymaga przygotowania przez programistę i jest domyślnie wyłączony w standardowym buildzie. Zobacz [dostępność iCloud](../status.md#icloud). Stan synchronizacji konfiguracji sam w sobie nie potwierdza synchronizacji sekretów.
+Konfiguracja hostów znajduje się w SQLite w `~/Library/Application Support/PoliSSH`; sekrety przechowuje pęk kluczy macOS. Opcjonalna synchronizacja iCloud jest eksperymentalna. W podpisanej wersji 0.33.0 wybierz **Ustawienia → iCloud → Synchronizuj przez iCloud**. Na każdym Macu włącz też Pęk kluczy iCloud. Zobacz [dostępność iCloud](../status.md#icloud). Stan synchronizacji konfiguracji sam w sobie nie potwierdza synchronizacji sekretów.
 
 ## Skróty klawiaturowe
 

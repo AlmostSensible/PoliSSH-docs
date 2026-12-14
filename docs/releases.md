@@ -1,5 +1,21 @@
 # Release notes / Historia zmian
 
+## 0.33.0 — 14 December / grudnia 2026
+
+### English
+
+- Save several SSH logins on one host. Reuse a single key across accounts and servers, or choose a different identity for each connection.
+- Mark the default with a star. Give connections labels and colors, then choose one from the host library, a tab or Quick Connect (⌘K). SFTP and reconnects keep the selected account.
+- Configure startup commands and administrator access per connection. Tunnels can follow the default or use a specific connection.
+- Existing logins become default connections automatically. If you use iCloud, update all Macs before editing hosts with multiple connections.
+
+### Polski
+
+- Zapisz kilka kont SSH na jednym hoście. Używaj jednego klucza na wielu kontach i serwerach albo wybierz inną tożsamość dla każdego połączenia.
+- Oznacz domyślne połączenie gwiazdką. Nadaj połączeniom nazwy i kolory, a następnie wybieraj je z biblioteki, z menu karty lub przez ⌘K. SFTP i wznowienie sesji zachowują wybrane konto.
+- Ustaw polecenia startowe i dostęp administratora osobno dla każdego połączenia. Tunel może korzystać z połączenia domyślnego lub wskazanego na stałe.
+- Dotychczasowe loginy automatycznie stają się połączeniami domyślnymi. Jeśli używasz iCloud, przed edycją hostów z wieloma połączeniami zaktualizuj wszystkie Maki.
+
 ## 0.32.0 — 10 December / grudnia 2026
 
 ### English

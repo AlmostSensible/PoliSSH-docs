@@ -12,8 +12,8 @@ Versions 0.16.1 and earlier do not include an updater. Install the first version
 
 1. Open PoliSSH and select **New host**.
 2. Enter the server address and check the SSH port (default `22`) and username. Leave the name blank to save the host under its address.
-3. Choose an authentication profile, or create one under **Authentication**.
-4. Optionally choose **Test connection** to verify SSH authentication and SFTP before saving. Save and open **Terminal** or **Files**; Files does not start a shell.
+3. Choose an authentication profile, or create one under **Identities**.
+4. Optionally choose **Test default** to verify SSH authentication and SFTP before saving. Save and open **Terminal** or **Files**; Files does not start a shell.
 5. For a new server, compare its SSH fingerprint with a trusted value from the server administrator before accepting it.
 6. Complete any password, key-passphrase or keyboard-interactive challenge.
 
@@ -31,11 +31,26 @@ In the `⌘K` palette, the Return hint tells you whether you will connect to a h
 
 ## Hosts and authentication
 
-Click a group header to expand or collapse it, including nested groups. Switch the library between list and tiles. The **Root** badge indicates configured root access, and the ellipsis opens host actions. Opening a host that already has a session selects that session. In a wide list, tags appear in a separate column; in a narrow list, they sit below the address. If the connection uses a jump host, its name appears alongside the address.
+Click a group header to expand or collapse it, including nested groups. Switch the library between list and tiles. The **Root** badge indicates configured root access, and the ellipsis opens host actions. Opening a terminal selects an existing session for that connection, not another account on the same host. In a wide list, tags appear in a separate column; in a narrow list, they sit below the address. If the connection uses a jump host, its name appears alongside the address.
 
 Add tags under **Organization** in the host form and use **Tags** in the toolbar to filter hosts. Colored pills identify tags across hosts. If a row shows **+N**, select the host to see all its tags in **Details**.
 
-Under **Authentication**, create a profile to reuse across hosts:
+### Two accounts, one key
+
+![Edit host: operator and root use the same SSH agent. A star marks the default account.](../assets/connections-en.png)
+
+1. Save your key once in **Identities**. Edit the host (for example, `prod`). Under **Connections**, enter `deploy` and choose the saved identity.
+2. Choose **Add connection** and enter `ops`. The new row starts with the default identity, not a copy of the key. You can also use the same login with two different identities.
+3. Click the star to set the default. **Test default** checks that row. Use the sliders for a label, color, startup command and administrator access. Changing the login clears its startup and administrator settings. Use **…** to remove a non-default row.
+4. Save, then open the connections menu on the host or search for `ops@prod` with `⌘K`. Use the tab context menu to open another account alongside it. Files and reconnects keep the selected account. A tunnel can follow the default or use a fixed connection.
+
+**Before changing the default:** MCP sharing applies to the host and uses its default connection. Review agent access first.
+
+**Existing hosts and iCloud:** The original login becomes the default without reimporting keys. Update all Macs before editing: older versions can overwrite extra rows. iCloud syncs the list with the host, not row by row. Avoid editing the same host on two Macs at once. If a referenced identity is missing, restore or reassign it rather than expecting another key to be used.
+
+### Identity types
+
+Under **Identities**, create a profile to reuse across hosts:
 
 | Method | What you need |
 | --- | --- |
@@ -44,7 +59,7 @@ Under **Authentication**, create a profile to reuse across hosts:
 | ssh-agent | A running agent with the appropriate key loaded. |
 | Keyboard-interactive | Answers to the server's prompts, including supported 2FA challenges. |
 
-Choose **Saved key**, **SSH agent**, or **Password / interactive** in the host form. **Test connection** checks SSH authentication and SFTP before saving; unavailable SFTP is reported separately from authentication failure.
+In the host form, choose an identity for each login. **Test default** checks SSH authentication and SFTP before saving; unavailable SFTP is reported separately from authentication failure.
 
 The agent panel lists public identities with their algorithm and SHA-256 fingerprint. Use **Use key** to create a reusable agent profile pinned to one public identity. If it is missing or rejected, the connection stops instead of trying another key or a password. Older profiles without a pin retain their available-key behavior. With several keys, select a specific identity to avoid server authentication-attempt limits.
 
@@ -76,7 +91,7 @@ Use **… → Record session** to select a log destination. Recording captures t
 
 Automatic SSH reconnect is enabled by default. After transport loss, the session shows a countdown and allows cancellation. It makes up to five attempts with delays of 2, 4, 8, 16 and 30 seconds. **Reconnect** starts an immediate attempt.
 
-Reconnect opens a new shell in the same tab, retaining displayed history. It does not replay startup commands or automatically resume transfers, tunnels or logging. Initial authentication and server-identity failures are not automatically retried. A remote process survives transport loss only if the server-side environment keeps it running, for example through a separately configured tmux session.
+Reconnect opens a new shell in the same tab, retaining displayed history. Automatic reconnect does not replay startup commands or automatically resume transfers, tunnels or logging. Initial authentication and server-identity failures are not automatically retried. A remote process survives transport loss only if the server-side environment keeps it running, for example through a separately configured tmux session.
 
 ## New terminal tools
 
@@ -180,7 +195,7 @@ For the current connected terminal:
 
 **Run on hosts…** lets you select up to ten hosts, review the command and endpoints, then choose **Collect results** or **Interactive terminals**. Collect results uses a separate non-interactive SSH exec channel per host. Identical complete responses with the same exit code are grouped. Expand a row to inspect hosts, elapsed time, stdout and stderr. The time limit for execution is five minutes and each output stream is capped at 512 KiB. If the server does not confirm an exit status after connection loss, the outcome is unknown. Closing the results discards them. Interactive terminals open separate shells as before. No target is preselected. Authentication and fingerprint checks still apply. In interactive mode a “Command sent” status reports delivery, not command success. It does not automatically retry or run the hosts' startup commands.
 
-A host can explicitly enable an approved startup snippet. Changing that snippet requires renewed approval; automatic reconnect does not replay it.
+Each connection can have its own approved startup snippet. Changing that snippet requires renewed approval; automatic reconnect does not replay it.
 
 ## Tunnels and jump hosts
 
@@ -221,7 +236,7 @@ The connection supports MCP `2026-07-28` and earlier versions. In **Settings →
 | iCloud | Optional configuration synchronization when the app is provisioned for it. |
 | Shortcuts | Keyboard shortcut reference. |
 
-Host configuration is stored in SQLite under `~/Library/Application Support/PoliSSH`; secrets use macOS Keychain. Optional iCloud requires separate developer provisioning and is disabled by default in the standard build. See [iCloud availability](../status.md#icloud). Do not infer that secrets were synchronized from configuration-sync status alone.
+Host configuration is stored in SQLite under `~/Library/Application Support/PoliSSH`; secrets use macOS Keychain. Optional iCloud sync is experimental. In the signed 0.33.0 release, choose **Settings → iCloud → Sync with iCloud**. Enable iCloud Keychain on each Mac as well. See [iCloud availability](../status.md#icloud). Do not infer that secrets were synchronized from configuration-sync status alone.
 
 ## Keyboard shortcuts
 
@@ -253,4 +268,4 @@ See the bilingual [files workspace guide](../files-workspace.md) for file-only c
 
 Connection tabs have more room in the compact window bar. Use **+** for a new connection, local terminal or host. **Activity** combines attention, transfers and agents; **…** contains the searchable list of open connections and session actions. Branding is in the sidebar.
 
-**Needs attention** has a fixed heading, session count and an explanation when no sessions need a response. Completed results can still be marked as read; waiting programs remain until their state changes. Terminal search, split and more actions use one compact group. In the host form, **Test connection**, **Cancel** and **Save** share the footer, with test results above them. Host Terminal/Files buttons remain visible after resizing. Tailscale Android devices have a robot icon; online status still does not prove SSH access.
+**Needs attention** has a fixed heading, session count and an explanation when no sessions need a response. Completed results can still be marked as read; waiting programs remain until their state changes. Terminal search, split and more actions use one compact group. In the host form, **Test default**, **Cancel** and **Save** share the footer, with test results above them. Host Terminal/Files buttons remain visible after resizing. Tailscale Android devices have a robot icon; online status still does not prove SSH access.
