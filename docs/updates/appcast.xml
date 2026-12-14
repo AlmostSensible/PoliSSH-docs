@@ -6,6 +6,29 @@
         <description>Signed and notarized PoliSSH updates for macOS.</description>
         <language>en</language>
         <item>
+            <title>0.33.0</title>
+            <pubDate>Mon, 14 Dec 2026 18:55:04 +0200</pubDate>
+            <sparkle:version>60</sparkle:version>
+            <sparkle:shortVersionString>0.33.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## English
+
+- Save several SSH logins on one host. Reuse a single key across accounts and servers, or choose a different identity for each connection.
+- Mark the default with a star. Give connections labels and colors, then choose one from the host library, a tab or Quick Connect (⌘K). SFTP and reconnects keep the selected account.
+- Configure startup commands and administrator access per connection. Tunnels can follow the default or use a specific connection.
+- Existing logins become default connections automatically. If you use iCloud, update all Macs before editing hosts with multiple connections.
+
+## Polski
+
+- Zapisz kilka kont SSH na jednym hoście. Używaj jednego klucza na wielu kontach i serwerach albo wybierz inną tożsamość dla każdego połączenia.
+- Oznacz domyślne połączenie gwiazdką. Nadaj połączeniom nazwy i kolory, a następnie wybieraj je z biblioteki, z menu karty lub przez ⌘K. SFTP i wznowienie sesji zachowują wybrane konto.
+- Ustaw polecenia startowe i dostęp administratora osobno dla każdego połączenia. Tunel może korzystać z połączenia domyślnego lub wskazanego na stałe.
+- Dotychczasowe loginy automatycznie stają się połączeniami domyślnymi. Jeśli używasz iCloud, przed edycją hostów z wieloma połączeniami zaktualizuj wszystkie Maki.
+]]></description>
+            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.33.0/PoliSSH-0.33.0-arm64.zip" length="13291866" type="application/octet-stream" sparkle:edSignature="I+ydRb2vV8tuECeprBmNxUypy9+ZhvpdRbygqnHzMR6scqnfy7N/GoouE2o2q5JNmRW1dmU6IC1uc0Iz2CXEAw=="/>
+        </item>
+        <item>
             <title>0.32.0</title>
             <pubDate>Thu, 10 Dec 2026 21:43:31 +0200</pubDate>
             <sparkle:version>59</sparkle:version>
@@ -46,27 +69,6 @@
 - Okno potwierdzenia SFTP od razu pokazuje katalog docelowy i wybrane pliki przy wysyłaniu i pobieraniu. Dłuższe listy można przewijać przed dodaniem transferu do kolejki.
 ]]></description>
             <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.1/PoliSSH-0.31.1-arm64.zip" length="13188566" type="application/octet-stream" sparkle:edSignature="M0wOa35TrvCc+jm9ctNt/mY1QMO0D0nfAH2szWunkmA7jyVljSnp4jFK36HFfgnZobaKeD4h2xLB7zdtL44OBQ=="/>
-        </item>
-        <item>
-            <title>0.31.0</title>
-            <pubDate>Sun, 22 Nov 2026 04:01:29 +0200</pubDate>
-            <sparkle:version>57</sparkle:version>
-            <sparkle:shortVersionString>0.31.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[### English
-
-- Connect compatible clients using MCP `2026-07-28`. Earlier MCP versions remain supported.
-- Keep the iCloud sync preference enabled when synchronization is temporarily unavailable. When iCloud is available again, choose **Sync now**.
-- Built-in terminal suggestions and model settings have been removed. Manage external MCP clients under **Settings → Agents**.
-
-### Polski
-
-- Połącz zgodne klienty przez MCP `2026-07-28`. Wcześniejsze wersje MCP nadal są obsługiwane.
-- Ustawienie synchronizacji iCloud pozostaje włączone, gdy synchronizacja jest chwilowo niedostępna. Gdy iCloud wróci, wybierz **Synchronizuj teraz**.
-- Usunięto wbudowane podpowiedzi w terminalu i ustawienia modeli. Dostępem klientów MCP zarządzisz w **Ustawieniach → Agenci**.
-]]></description>
-            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.0/PoliSSH-0.31.0-arm64.zip" length="13190250" type="application/octet-stream" sparkle:edSignature="+1C5yVT4PH5N/92mRAsEOr8NjTUhyW8JDQ28OkR9qLQoFpBlPq1tZo0/JYH3DpyVmlyKljvOIrnecBls2ZAXAA=="/>
         </item>
     </channel>
 </rss>
