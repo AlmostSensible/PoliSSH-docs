@@ -6,6 +6,27 @@
         <description>Signed and notarized PoliSSH updates for macOS.</description>
         <language>en</language>
         <item>
+            <title>0.34.0</title>
+            <pubDate>Wed, 23 Dec 2026 19:01:52 +0200</pubDate>
+            <sparkle:version>61</sparkle:version>
+            <sparkle:shortVersionString>0.34.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[## English
+
+- In Identities, select Hardware key (YubiKey) to generate ed25519-sk or import a resident key. No Terminal or Homebrew required.
+- The dedicated OpenSSH agent loads saved handles automatically. Enter the FIDO2 PIN only when prompted and touch the flashing key to sign in.
+- SSH and SFTP use only the selected key, including pinned external agent keys. Unplugging the key blocks new logins without switching to RSA. Existing sessions stay open.
+
+## Polski
+
+- W Tożsamościach wybierz Klucz sprzętowy (YubiKey), aby wygenerować ed25519-sk lub zaimportować klucz rezydentny. Nie potrzebujesz Terminala ani Homebrew.
+- Własny agent OpenSSH automatycznie wczytuje zapisane uchwyty. Wpisz PIN FIDO2 tylko na żądanie i dotknij migającego klucza, aby się zalogować.
+- SSH i SFTP używają wyłącznie wybranego klucza, również z zewnętrznego agenta. Odłączenie klucza blokuje nowe logowania bez przełączania na RSA. Otwarte sesje pozostają aktywne.
+]]></description>
+            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.34.0/PoliSSH-0.34.0-arm64.zip" length="21155767" type="application/octet-stream" sparkle:edSignature="VYlqLNCrQ0xEYEkRNgZQyCuIWcb+RvBdy0d/pT8JN9OwkbNbmHdvgBeTbdIaprlbTJzx5X91al7uyR4KK0dnCA=="/>
+        </item>
+        <item>
             <title>0.33.0</title>
             <pubDate>Mon, 14 Dec 2026 18:55:04 +0200</pubDate>
             <sparkle:version>60</sparkle:version>
@@ -52,23 +73,6 @@
 - Szybkie połączenie (⌘K) pokazuje, czy Enter połączy z hostem, czy przełączy do otwartej sesji. Na szerokiej liście tagi mają osobną kolumnę, a nazwę hosta pośredniczącego widać obok adresu. Czytnik ekranu rozpoznaje aktywną pozycję panelu bocznego.
 ]]></description>
             <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.32.0/PoliSSH-0.32.0-arm64.zip" length="13233665" type="application/octet-stream" sparkle:edSignature="vkoccSoN4e3oxlGfWY8437RI7SQDTmoywKbFrJ3Ybbx3WmUbd8och45D2zKCsFYdg+GVjtc37QeAeajGfmpNDA=="/>
-        </item>
-        <item>
-            <title>0.31.1</title>
-            <pubDate>Tue, 24 Nov 2026 18:45:33 +0200</pubDate>
-            <sparkle:version>58</sparkle:version>
-            <sparkle:shortVersionString>0.31.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[## English
-
-- The SFTP confirmation dialog now shows the destination folder and selected files immediately for uploads and downloads. Scroll through larger selections before adding them to the queue.
-
-## Polski
-
-- Okno potwierdzenia SFTP od razu pokazuje katalog docelowy i wybrane pliki przy wysyłaniu i pobieraniu. Dłuższe listy można przewijać przed dodaniem transferu do kolejki.
-]]></description>
-            <enclosure url="https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.31.1/PoliSSH-0.31.1-arm64.zip" length="13188566" type="application/octet-stream" sparkle:edSignature="M0wOa35TrvCc+jm9ctNt/mY1QMO0D0nfAH2szWunkmA7jyVljSnp4jFK36HFfgnZobaKeD4h2xLB7zdtL44OBQ=="/>
         </item>
     </channel>
 </rss>
