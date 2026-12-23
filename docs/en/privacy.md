@@ -6,7 +6,7 @@ Publisher and privacy contact: **AlmostSensible**, [hello@almostsensible.com](ma
 
 ## Data on your Mac
 
-Host addresses, usernames, groups, tags, snippets, tunnels and authentication-profile metadata are kept in a local SQLite database. Passwords, private keys and key passphrases are stored in macOS Keychain. Application preferences are stored locally. Server fingerprints are retained to check subsequent connections.
+Host addresses, usernames, groups, tags, snippets, tunnels and authentication-profile metadata are kept in a local SQLite database. Passwords, private keys and key passphrases are stored in macOS Keychain. Application preferences are stored locally. Server fingerprints are retained to check subsequent connections. For hardware keys, Keychain stores the OpenSSH handle, not the FIDO2 PIN. Signing requires the device. Handles follow your Keychain sync settings.
 
 Terminal scrollback and command history are held in the session. If you enable session recording, output is written to the selected local log location; logs and exported files can contain sensitive information. Administrator passwords saved for sudo/su use device-local protected Keychain items and are excluded from iCloud sync.
 

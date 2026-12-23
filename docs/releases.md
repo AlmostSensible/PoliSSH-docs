@@ -1,5 +1,19 @@
 # Release notes / Historia zmian
 
+## 0.34.0 — 23 December / grudnia 2026
+
+### English
+
+- In Identities, select Hardware key (YubiKey) to generate ed25519-sk or import a resident key. No Terminal or Homebrew required.
+- The dedicated OpenSSH agent loads saved handles automatically. Enter the FIDO2 PIN only when prompted and touch the flashing key to sign in.
+- SSH and SFTP use only the selected key, including pinned external agent keys. Unplugging the key blocks new logins without switching to RSA. Existing sessions stay open.
+
+### Polski
+
+- W Tożsamościach wybierz Klucz sprzętowy (YubiKey), aby wygenerować ed25519-sk lub zaimportować klucz rezydentny. Nie potrzebujesz Terminala ani Homebrew.
+- Własny agent OpenSSH automatycznie wczytuje zapisane uchwyty. Wpisz PIN FIDO2 tylko na żądanie i dotknij migającego klucza, aby się zalogować.
+- SSH i SFTP używają wyłącznie wybranego klucza, również z zewnętrznego agenta. Odłączenie klucza blokuje nowe logowania bez przełączania na RSA. Otwarte sesje pozostają aktywne.
+
 ## 0.33.0 — 14 December / grudnia 2026
 
 ### English

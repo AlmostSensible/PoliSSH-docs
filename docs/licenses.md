@@ -5,9 +5,10 @@ PoliSSH uses open-source components, including SwiftTerm, Sparkle, UniFFI, russh
 PoliSSH korzysta z komponentów open source, m.in. SwiftTerm, Sparkle, UniFFI, russh, Tokio, SQLite i Tree-sitter/gramatyk. Ich licencje dotyczą odpowiednich komponentów. Repozytorium kodu aplikacji jest prywatne; publiczna paczka nie oznacza udostępnienia własnego kodu PoliSSH jako open source.
 
 - [Third-party notices — full texts and pinned component inventory](assets/ThirdPartyNotices.txt)
+- [OpenSSH, OpenSSL, libfido2, libcbor](assets/OpenSSH-Licenses.txt) — `Contents/Resources/OpenSSH-Licenses.txt`
 - [Syntax engine and grammar notices](assets/Syntax-NOTICE.txt)
 - [Operating-system icon notices](assets/HostOS-NOTICE.txt)
 
-Version 0.33.0 includes these notices in the application under Help → Third-party licenses. / Wersja 0.33.0 zawiera te informacje w aplikacji w menu Pomoc → Licencje bibliotek.
+Version 0.34.0 includes these notices in the application under Help → Third-party licenses. / Wersja 0.34.0 zawiera te informacje w aplikacji w menu Pomoc → Licencje bibliotek.
 
 Unmodified UniFFI 0.32.2 source is available from [Mozilla's pinned release](https://github.com/mozilla/uniffi-rs/tree/v0.32.2) and the corresponding exact-version crates at [crates.io](https://crates.io/crates/uniffi/0.32.2). See the complete notices for source locations and license terms.

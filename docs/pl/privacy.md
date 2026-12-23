@@ -6,7 +6,7 @@ Wydawca i kontakt w sprawach prywatności: **AlmostSensible**, [hello@almostsens
 
 ## Dane na Macu
 
-Adresy hostów, nazwy użytkowników, grupy, tagi, polecenia, tunele i metadane profili uwierzytelniania są przechowywane lokalnie w SQLite. Hasła, klucze prywatne i ich frazy zabezpieczające trafiają do Pęku kluczy macOS. Preferencje aplikacji pozostają lokalne. Zapamiętane odciski serwerów służą do sprawdzania kolejnych połączeń.
+Adresy hostów, nazwy użytkowników, grupy, tagi, polecenia, tunele i metadane profili uwierzytelniania są przechowywane lokalnie w SQLite. Hasła, klucze prywatne i ich frazy zabezpieczające trafiają do Pęku kluczy macOS. Preferencje aplikacji pozostają lokalne. Zapamiętane odciski serwerów służą do sprawdzania kolejnych połączeń. Dla kluczy sprzętowych przechowywany jest uchwyt OpenSSH, nie PIN FIDO2. Do podpisu wymagane jest urządzenie. Uchwyt podlega ustawieniom synchronizacji Pęku kluczy.
 
 Historia ekranu i poleceń pozostaje w pamięci sesji. Po włączeniu nagrywania sesji jej wyjście trafia do wybranego lokalnego katalogu logów. Logi i eksportowane pliki mogą zawierać poufne informacje. Zapisane hasła administratora do sudo/su korzystają z chronionych wpisów lokalnego pęku kluczy i nie podlegają synchronizacji iCloud.
 

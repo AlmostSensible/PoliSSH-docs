@@ -56,6 +56,7 @@ Profile w sekcji **Tożsamości** można przypisywać do wielu hostów:
 | --- | --- |
 | Hasło | Hasło konta SSH. |
 | Klucz OpenSSH | Klucz prywatny i jego passphrase, jeśli jest zaszyfrowany. Aplikacja może wygenerować klucz Ed25519 i wyeksportować jego część publiczną. |
+| Klucz sprzętowy (YubiKey) | Klucz FIDO2 z obsługą EdDSA oraz wbudowany agent PoliSSH. |
 | ssh-agent | Działający agent z wczytanym odpowiednim kluczem. |
 | Keyboard-interactive | Odpowiedzi na pytania serwera, w tym obsługiwane pytania 2FA. |
 
@@ -65,11 +66,23 @@ Panel agenta pokazuje publiczne tożsamości, algorytmy i odciski SHA-256. **Uż
 
 Dla systemowego agenta wybierz **Systemowy** z listy **Agent**. Dla 1Password, Bitwarden (wersji bezpośredniej lub z App Store) albo Strongbox włącz agenta SSH w danej aplikacji, wybierz **Odśwież** w PoliSSH i wskaż wykrytego dostawcę. Wykrywanie sprawdza standardowe lokalizacje gniazd; obecność na liście nie gwarantuje odpowiedzi agenta ani dostępności kluczy. Dla innych agentów wybierz **Własny agent…**, wklej ścieżkę gniazda i wybierz **Zastosuj**. Ustawienie dotyczy wszystkich profili agenta na tym Macu i nie synchronizuje się. Dotychczasowe ustawienia pozostają bez zmian; wykrywanie nie przełącza dostawcy automatycznie. PoliSSH nie zmienia konfiguracji OpenSSH ani ustawień dostawcy. Podpisywanie może wymagać zgody dostawcy i można je anulować.
 
-Zapisany klucz można zaimportować albo wygenerować jako Ed25519. Import zaszyfrowanego klucza wymaga poprawnego hasła przed zastąpieniem danych formularza. Po imporcie/generowaniu sprawdź, skopiuj lub wyeksportuj klucz publiczny. **Dodaj zapisany klucz do systemowego agenta** jest świadomą akcją dla obsługiwanych kluczy; kluczami zewnętrznego dostawcy zarządza się w jego aplikacji. Nie dodano eksportu klucza prywatnego, automatycznej instalacji na serwerze, certyfikatów, FIDO2 ani przekazywania agenta.
+Zapisany klucz można zaimportować albo wygenerować jako Ed25519. Import zaszyfrowanego klucza wymaga poprawnego hasła przed zastąpieniem danych formularza. Po imporcie/generowaniu sprawdź, skopiuj lub wyeksportuj klucz publiczny. **Dodaj zapisany klucz do systemowego agenta** jest świadomą akcją dla obsługiwanych kluczy; kluczami zewnętrznego dostawcy zarządza się w jego aplikacji. Nie dodano eksportu klucza prywatnego, automatycznej instalacji na serwerze, certyfikatów ani przekazywania agenta.
 
 Hasła i klucze prywatne są zapisywane w pęku kluczy macOS. Usuwanie profilu pokazuje zależne hosty i wymaga potwierdzenia. Hosty pozostają zapisane, ale przed kolejnym połączeniem trzeba wybrać inne uwierzytelnianie. Otwarte sesje pozostają aktywne.
 
 Sekcja **Znane hosty** pokazuje zapamiętane odciski serwerów. Zapomnienie odcisku wymaga potwierdzenia i powoduje ponowne pytanie przy następnym połączeniu. Zmieniony klucz nie jest akceptowany automatycznie.
+
+### YubiKey bez Terminala
+
+1. Podłącz klucz FIDO2. W **Tożsamości → Nowa tożsamość → Metoda** wybierz **Klucz sprzętowy (YubiKey)**. Jeśli podłączasz go już po otwarciu formularza, kliknij **Odśwież**. Wykrycie urządzenia nie potwierdza jeszcze obsługi EdDSA.
+2. Domyślnie **Generuj ed25519-sk** tworzy klucz **nierezydentny**. Do logowania potrzebujesz urządzenia i uchwytu zapisanego w Pęku kluczy. Sam plik publiczny nie pozwoli odzyskać uchwytu. Zanim usuniesz profil lub zmienisz Maca, zadbaj o inną metodę dostępu.
+3. Aby zapisać poświadczenie na urządzeniu, przed generowaniem zaznacz **Klucz rezydentny** i potwierdź. Anulowanie edycji ani usunięcie profilu nie usuwa poświadczenia z urządzenia. Na drugim Macu wybierz **Importuj klucze rezydentne** i wskaż właściwy odcisk SHA-256. Import nie odtworzy klucza nierezydentnego.
+4. Jeżeli pojawi się okno PIN FIDO2, wpisz PIN urządzenia, nie hasło SSH. PoliSSH nie zapisuje PIN-u. Dotknij klucza, gdy miga. Wybierz **Kopiuj klucz publiczny** lub **Eksportuj…**, a następnie **Zapisz**. Tylko klucz publiczny należy dodać do uprawnionego konta na serwerze. PoliSSH sam nie zmienia serwera.
+5. Przypisz zapisaną tożsamość do połączenia. Wbudowany agent OpenSSH działa niezależnie od ustawień agenta systemowego i wczytuje uchwyty po zapisie oraz przy uruchomieniu. Nowe połączenia SSH i SFTP wymagają podpisu wybranego klucza. Odłączenie nie zamknie otwartej sesji, ale uniemożliwi nowe logowanie bez przełączania na RSA.
+
+Przy włączonej synchronizacji Pęku kluczy uchwyt podlega tym samym ustawieniom co zapisane klucze SSH. Prywatny materiał kryptograficzny pozostaje na urządzeniu. Eksport konfiguracji nie zawiera uchwytu.
+
+**Alternatywnie:** jeśli masz już klucz w zewnętrznym agencie OpenSSH z obsługą FIDO, wybierz metodę **ssh-agent** i **Użyj klucza** przy właściwym odcisku `sk-ssh-ed25519@openssh.com`. Nie importuj uchwytu jako zwykłego klucza prywatnego.
 
 ### Import konfiguracji OpenSSH
 
@@ -238,7 +251,7 @@ Połączenie obsługuje MCP `2026-07-28` i wcześniejsze wersje. W **Ustawienia 
 | iCloud | Eksperymentalna, opcjonalna synchronizacja w przygotowanej i podpisanej aplikacji. |
 | Skróty | Lista skrótów klawiaturowych. |
 
-Konfiguracja hostów znajduje się w SQLite w `~/Library/Application Support/PoliSSH`; sekrety przechowuje pęk kluczy macOS. Opcjonalna synchronizacja iCloud jest eksperymentalna. W podpisanej wersji 0.33.0 wybierz **Ustawienia → iCloud → Synchronizuj przez iCloud**. Na każdym Macu włącz też Pęk kluczy iCloud. Zobacz [dostępność iCloud](../status.md#icloud). Stan synchronizacji konfiguracji sam w sobie nie potwierdza synchronizacji sekretów.
+Konfiguracja hostów znajduje się w SQLite w `~/Library/Application Support/PoliSSH`; sekrety przechowuje pęk kluczy macOS. Opcjonalna synchronizacja iCloud jest eksperymentalna. W podpisanej wersji 0.34.0 wybierz **Ustawienia → iCloud → Synchronizuj przez iCloud**. Na każdym Macu włącz też Pęk kluczy iCloud. Zobacz [dostępność iCloud](../status.md#icloud). Stan synchronizacji konfiguracji sam w sobie nie potwierdza synchronizacji sekretów.
 
 ## Skróty klawiaturowe
 

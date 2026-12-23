@@ -1,8 +1,8 @@
 # PoliSSH
 
-SSH terminals, SFTP and remote editing for macOS. Local terminals, split panes and reusable commands in one app.
+SSH terminals, SFTP and remote editing for macOS. Sign in with YubiKey, use local terminals, split panes and reuse commands in one app.
 
-[Pobierz / Download 0.33.0](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.33.0/PoliSSH-0.33.0-arm64.zip){ .md-button .md-button--primary }
+[Pobierz / Download 0.34.0](https://github.com/AlmostSensible/PoliSSH-docs/releases/download/v0.34.0/PoliSSH-0.34.0-arm64.zip){ .md-button .md-button--primary }
 [Instrukcja PL](pl/guide.md){ .md-button }
 [User guide EN](en/guide.md){ .md-button }
 

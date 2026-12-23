@@ -56,6 +56,7 @@ Under **Identities**, create a profile to reuse across hosts:
 | --- | --- |
 | Password | The SSH account's password. |
 | OpenSSH key | A private key and, if encrypted, its passphrase. PoliSSH can generate an Ed25519 key and export its public key. |
+| Hardware key (YubiKey) | An EdDSA-capable FIDO2 key and the built-in PoliSSH agent. |
 | ssh-agent | A running agent with the appropriate key loaded. |
 | Keyboard-interactive | Answers to the server's prompts, including supported 2FA challenges. |
 
@@ -65,11 +66,23 @@ The agent panel lists public identities with their algorithm and SHA-256 fingerp
 
 For a system agent, choose **System** in the **Agent** list. For 1Password, Bitwarden (direct or App Store version), or Strongbox, enable the SSH agent in that app, then choose **Refresh** in PoliSSH and select the detected provider. Detection checks standard socket locations; listing a provider does not guarantee it is responding or has keys. For other agents, choose **Custom agent…**, paste its socket path and choose **Apply**. This local setting applies to all agent profiles on this Mac and is not synchronized. Existing settings are preserved; detection never switches providers automatically. PoliSSH does not edit OpenSSH configuration or provider settings. Signing may require provider approval and can be cancelled.
 
-Saved keys can be imported or generated as Ed25519. An encrypted import requires the correct passphrase before replacing the editor draft. Inspect, copy or export the public key after import/generation. **Add saved key to system agent** is an explicit action for supported saved keys; external-provider keys are managed in that provider. No private-key export, automatic server installation, certificates, FIDO2 or agent forwarding is provided.
+Saved keys can be imported or generated as Ed25519. An encrypted import requires the correct passphrase before replacing the editor draft. Inspect, copy or export the public key after import/generation. **Add saved key to system agent** is an explicit action for supported saved keys; external-provider keys are managed in that provider. No private-key export, automatic server installation, certificates or agent forwarding is provided.
 
 Passwords and private keys are stored in macOS Keychain. Deleting a profile identifies dependent hosts and asks for confirmation. Those hosts remain in the library, but need another authentication method before their next connection. Existing sessions stay open.
 
 **Known hosts** lists saved server fingerprints. Forgetting a fingerprint asks for confirmation and causes another trust decision on the next connection. A changed fingerprint is not automatically accepted.
+
+### YubiKey without Terminal
+
+1. Plug in your FIDO2 key. Under **Identities → New identity → Method**, select **Hardware key (YubiKey)**. Click **Refresh** if you connected it after opening the form. Detection alone does not confirm EdDSA support.
+2. **Generate ed25519-sk** creates a **non-resident** key by default. You need both the device and the handle saved in Keychain. The public file cannot recover this handle. Keep an alternative way to sign in before deleting the profile or moving to a new Mac.
+3. To store a credential on the device, enable **Resident key** before generating and confirm. Cancelling the editor afterwards or deleting the profile does not remove this credential from the device. On another Mac choose **Import resident keys** and select the correct SHA-256 fingerprint. This cannot recover a non-resident key.
+4. If prompted, enter your FIDO2 PIN, not the SSH password. PoliSSH does not store the PIN. Touch the flashing key. Choose **Copy public key** or **Export…**, then **Save**. Authorize only the public key for the intended server account. PoliSSH does not change the server.
+5. Assign the identity to a connection. The bundled OpenSSH agent is independent of your system agent settings and loads saved handles on save and at launch. New SSH and SFTP connections require the selected key's signature. Unplugging the key leaves existing sessions open but blocks new logins without falling back to RSA.
+
+With Keychain sync enabled, handles follow the same sync settings as saved SSH keys. Private signing material stays on the device. Configuration exports do not include handles.
+
+**Alternative:** if a FIDO-capable external OpenSSH agent already has your key, choose **ssh-agent** and **Use key** beside the matching `sk-ssh-ed25519@openssh.com` fingerprint. Do not import a handle as an ordinary private key.
 
 ### Import an OpenSSH configuration
 
@@ -236,7 +249,7 @@ The connection supports MCP `2026-07-28` and earlier versions. In **Settings →
 | iCloud | Optional configuration synchronization when the app is provisioned for it. |
 | Shortcuts | Keyboard shortcut reference. |
 
-Host configuration is stored in SQLite under `~/Library/Application Support/PoliSSH`; secrets use macOS Keychain. Optional iCloud sync is experimental. In the signed 0.33.0 release, choose **Settings → iCloud → Sync with iCloud**. Enable iCloud Keychain on each Mac as well. See [iCloud availability](../status.md#icloud). Do not infer that secrets were synchronized from configuration-sync status alone.
+Host configuration is stored in SQLite under `~/Library/Application Support/PoliSSH`; secrets use macOS Keychain. Optional iCloud sync is experimental. In the signed 0.34.0 release, choose **Settings → iCloud → Sync with iCloud**. Enable iCloud Keychain on each Mac as well. See [iCloud availability](../status.md#icloud). Do not infer that secrets were synchronized from configuration-sync status alone.
 
 ## Keyboard shortcuts
 
